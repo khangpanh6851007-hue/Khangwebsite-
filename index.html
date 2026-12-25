@@ -174,6 +174,17 @@ section{padding:78px 0}.head{text-align:center;max-width:720px;margin:0 auto 38p
 <section class="lottery-section" id="lottery">
  <div class="wrap">
   <div class="head"><span class="kicker">Tiện ích giải trí · 2027</span><h2>VÉ SỐ 🎫 MUA SẼ TRÚNG</h2><p>Lưu thông tin vé số bạn đã mua và mở trang tra cứu kết quả theo đài, ngày xổ. Đây là tiện ích ghi nhớ cá nhân, không phải điểm bán vé.</p></div>
+  <div class="lottery-card" id="lotteryKeyGate" style="max-width:520px;margin:0 auto 18px;text-align:center">
+   <div class="lottery-icon" style="margin:0 auto 13px"><i class="fa-solid fa-lock"></i></div>
+   <h3>🔐 KHU VỰC VÉ SỐ ĐƯỢC BẢO VỆ</h3>
+   <p class="muted">Vui lòng nhập KEY để mở khóa tiện ích vé số.</p>
+   <div class="lottery-fields" style="grid-template-columns:1fr">
+    <label>KEY TRUY CẬP<input id="lotteryAccessKey" type="password" autocomplete="current-password" placeholder="Nhập KEY" aria-label="KEY truy cập mục vé số"></label>
+   </div>
+   <div class="lottery-actions" style="justify-content:center"><button class="btn gold" id="unlockLottery" type="button"><i class="fa-solid fa-unlock-keyhole"></i> MỞ KHÓA</button></div>
+   <div class="tool-result" id="lotteryKeyMessage" aria-live="polite"></div>
+  </div>
+  <div id="lotteryProtectedContent" hidden>
   <div class="lottery-layout">
    <div class="lottery-card">
     <div class="lottery-icon"><i class="fa-solid fa-ticket"></i></div>
@@ -194,6 +205,7 @@ section{padding:78px 0}.head{text-align:center;max-width:720px;margin:0 auto 38p
    </div>
   </div>
   <p class="lottery-disclaimer"><i class="fa-solid fa-circle-info"></i> Lưu ý: Cụm từ “Mua sẽ trúng” chỉ là tên mục, không phải cam kết trúng thưởng. Kết quả xổ số hoàn toàn ngẫu nhiên; tiện ích không dự đoán kết quả, không bán vé, không nhận thanh toán và không xác nhận giải thưởng. Hãy tự kiểm tra tại nguồn kết quả chính thức và tham gia có trách nhiệm, tuân thủ quy định pháp luật.</p>
+  </div>
  </div>
 </section>
 
@@ -330,6 +342,12 @@ renderPosts();moneyEstimate();
 <script>
 (()=>{'use strict';
  const $=id=>document.getElementById(id),KEY='tqh_lottery_tickets_2027';
+ const ACCESS_KEY='NTHuong71';
+ const gate=$('lotteryKeyGate'),protectedContent=$('lotteryProtectedContent'),keyInput=$('lotteryAccessKey'),keyMessage=$('lotteryKeyMessage');
+ const unlock=()=>{if(keyInput.value===ACCESS_KEY){protectedContent.hidden=false;gate.hidden=true;try{sessionStorage.setItem('tqh_lottery_unlocked','1')}catch(e){};render()}else{keyMessage.textContent='KEY không đúng. Vui lòng thử lại.';keyInput.value='';keyInput.focus()}};
+ $('unlockLottery')?.addEventListener('click',unlock);
+ keyInput?.addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+ try{if(sessionStorage.getItem('tqh_lottery_unlocked')==='1'){protectedContent.hidden=false;gate.hidden=true}}catch(e){}
  const read=()=>{try{const v=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(v)?v:[]}catch(e){return[]}};
  const write=list=>{try{localStorage.setItem(KEY,JSON.stringify(list));return true}catch(e){return false}};
  const render=()=>{const root=$('lotteryTicketList');if(!root)return;const list=read();root.replaceChildren();if(!list.length){root.textContent='Bạn chưa lưu vé nào.';return}list.forEach((t,i)=>{const row=document.createElement('div');row.className='lottery-ticket';const info=document.createElement('div');const number=document.createElement('b');number.textContent='Số vé: '+t.number;const detail=document.createElement('small');detail.textContent=t.province+' · Ngày xổ: '+t.date;info.append(number,detail);const del=document.createElement('button');del.type='button';del.textContent='Xóa';del.setAttribute('aria-label','Xóa vé '+t.number);del.addEventListener('click',()=>{const next=read();next.splice(i,1);write(next);render()});row.append(info,del);root.append(row)})};
