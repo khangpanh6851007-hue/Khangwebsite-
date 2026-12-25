@@ -1,47 +1,45 @@
-# 🐖 Tùng Quay Heo - Website Chuyên Heo Quay Gia Công & Sự Kiện
+# Tùng Quay Heo 2027 — DIAMOND ULTRA 7.6.0
 
-Website giới thiệu và kinh doanh dịch vụ heo quay gia công, phục vụ đám cưới, đám hỏi, thôi nôi, sinh nhật và giao heo nguyên con tận nơi. Dự án được tối ưu hóa giao diện cao cấp (UI 9.0) chạy trực tiếp trên các nền tảng di động như **Acode** hoặc **Trebedit**.
+Website giới thiệu dịch vụ heo quay, nhận yêu cầu đặt hàng và cung cấp các tiện ích dành cho khách hàng.
 
----
+## Chạy website
 
-## 🚀 Tính Năng Nổi Bật
+Đây là website HTML tĩnh. Mở `index.html` bằng trình duyệt hoặc triển khai lên dịch vụ hosting tĩnh như GitHub Pages.
 
-- **Giao diện hiện đại (UI 9.0):** Thiết kế chuyên nghiệp sử dụng **Tailwind CSS** và **FontAwesome**, tối ưu hiển thị mượt mà trên mọi thiết bị di động và máy tính.
-- **Hệ thống dịch vụ đa dạng:** Cung cấp thông tin chi tiết về heo quay đám cưới, đám hỏi, thôi nôi, sinh nhật và giao heo nguyên con.
-- **Bảng giá minh bạch:** Cập nhật giá quay gia công heo 50-60kg và heo một tạ (100kg) rõ ràng.
-- **Đăng bài viết & video tương tác (`LocalStorage`):** Cho phép người dùng đăng tải nội dung văn bản và chia sẻ link video trực tiếp, lưu trữ an toàn ngay trên trình duyệt mà không cần cơ sở dữ liệu phức tạp.
-- **Tích hợp bản đồ & liên kết nhanh:** Hướng dẫn đường đi qua Google Maps và nút gọi điện nhanh chóng chỉ với 1 chạm.
+## Triển khai lên GitHub Pages
 
----
+1. Tạo một repository GitHub.
+2. Tải toàn bộ nội dung gói website lên nhánh `main`, bảo đảm `index.html` nằm ở thư mục gốc.
+3. Vào **Settings → Pages**.
+4. Ở phần **Build and deployment**, chọn **GitHub Actions** nếu chưa được chọn.
+5. Đẩy file workflow `.github/workflows/deploy.yml` lên repository. Mỗi lần cập nhật nhánh `main`, GitHub Actions sẽ triển khai website.
+6. Mở đường dẫn GitHub Pages được hiển thị trong **Settings → Pages**.
 
-## 🛠️ Công Nghệ Sử Dụng
+## Nội dung chính
 
-- **HTML5 / CSS3**
-- **Tailwind CSS** (via CDN)
-- **FontAwesome 6** (Icons)
-- **Vanilla JavaScript** (ES6+)
-- **HTML5 LocalStorage API** (Lưu trữ dữ liệu bài viết & video phía client)
+- Trang giới thiệu Tùng Quay Heo Vĩnh Long, dịch vụ và bảng giá tham khảo.
+- Biểu mẫu gửi yêu cầu đặt heo quay qua Zalo.
+- Tra cứu đơn đã lưu trên trình duyệt hiện tại.
+- Tiện ích khách hàng, lịch giao hàng trên thiết bị, hồ sơ, đánh giá, QR và sao lưu dữ liệu cá nhân.
+- Mục ghi nhớ vé số đã mua và liên kết tra cứu kết quả bên ngoài; website không bán vé và không bảo đảm trúng thưởng.
+- Khu vực điều hành nội dung với tên người quản lý hiển thị là **Giám Đốc**.
 
----
+## Thông tin liên hệ hiển thị trên website
 
-## 📱 Hướng Dẫn Chạy Trên Ứng Dụng Acode / Trebedit (Mobile)
+- Điện thoại/Zalo: **0367.574.302**
+- Địa chỉ: **Ấp Tân An, Xã Tân Thành Bình, Tỉnh Vĩnh Long**
 
-1. Mở ứng dụng **Acode** hoặc **Trebedit** trên điện thoại của bạn.
-2. Tạo một file mới và đặt tên là `index.html`.
-3. Sao chép toàn bộ mã nguồn của dự án dán vào file `index.html`.
-4. Nhấn nút **Preview** (Xem trước) để trải nghiệm website ngay trên thiết bị di động.
+## Lưu ý về dữ liệu và tính năng trực tuyến
 
----
+Phiên bản hiện tại là website HTML tĩnh, không kèm máy chủ hoặc cơ sở dữ liệu tập trung. Đơn hàng, hồ sơ, bài chia sẻ, đánh giá và vé số được lưu trên trình duyệt/thiết bị của người dùng; dữ liệu không tự đồng bộ giữa các thiết bị. Biểu mẫu đặt hàng mở Zalo để khách tự gửi nội dung. Khung chat hiện chuyển tiếp qua Zalo, không phải hệ thống chat hai chiều độc lập. Các chức năng đồng bộ đa thiết bị, quản lý đơn tập trung, thông báo máy chủ và chat nội bộ cần backend riêng.
 
-## 📞 Thông Tin Liên Hệ & Đặt Hàng
+## Cấu trúc repository
 
-- **Chủ cơ sở:** Tùng Quay Heo
-- **Địa chỉ:** Ấp Tân An, Xã Tân Thành Bình, Tỉnh Vĩnh Long
-- **Số điện thoại / Zalo:** 0367.574.302
-- **Google Maps:** [Xem bản đồ tại đây](https://maps.app.goo.gl/dnNotnxGzBn4Syyh8)
-
----
-
-## 📄 Bản Quyền
-
-© 2026 Tùng Quay Heo. All rights reserved.
+```text
+.
+├── index.html
+├── README.md
+└── .github/
+    └── workflows/
+        └── deploy.yml
+```
